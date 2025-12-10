@@ -1,3 +1,5 @@
+gastos = []
+
 while True:
     print ("Escolha uma opção:")
     print ("1 - Adicionar gastos")
@@ -8,7 +10,19 @@ while True:
     opcao = int(input("Digite o número da opção: "))
 
     if opcao == 1:
-        print ("Adicione o gasto: ")
+        descricao = input("Descrição do gasto: ")
+        valor = float(input("Valor: "))
+        categoria = input("Categoria: ")
+
+        gasto = {
+            "descricao": descricao,
+            "valor": valor,
+            "categoria": categoria
+        }
+
+        gastos.append(gasto)
+
+        print("Gasto adicionado com sucesso!")
 
     elif opcao == 2:
         print ("Seus gastos são: ")
