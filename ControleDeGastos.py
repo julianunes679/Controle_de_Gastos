@@ -35,7 +35,14 @@ while True:
                 print("----------------------")   
 
     elif opcao == 3:
-        print ("Seu total de gastos é de :")
+        if len(gastos) == 0:
+            print ("Você não possui gastos")
+        else:
+            total = 0
+            for gasto in gastos:
+                total = total + gasto ["valor"]
+
+            print ("Seu total de gastos é de : R$ ",total)
 
     elif opcao == 4:
         print ("Saindo... Obrigada por utilizar nosso sistema")
