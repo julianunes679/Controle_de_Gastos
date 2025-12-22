@@ -1,3 +1,13 @@
+import json
+
+arquivo = "gastos.json"
+
+try:
+    with open(arquivo, "r") as f:
+        gastos = json.load(f)
+except:
+    gastos = []
+
 gastos = []
 
 while True:
