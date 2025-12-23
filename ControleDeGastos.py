@@ -16,6 +16,7 @@ while True:
     print ("2 - Listar Gastos")
     print ("3 - Ver total gasto")
     print ("4 - Sair")
+    print ("                     ")
 
     opcao = int(input("Digite o número da opção: "))
 
@@ -32,7 +33,11 @@ while True:
 
         gastos.append(gasto)
 
+        with open(arquivo, "w") as f:
+            json.dump(gastos, f)
+
         print("Gasto adicionado com sucesso!")
+        print ("                              ")
 
     elif opcao == 2:
         if len(gastos) == 0:
@@ -43,6 +48,7 @@ while True:
                 print (f"Valor: {gasto['valor']}")
                 print (f"Categoria: {gasto['categoria']}") 
                 print("----------------------")   
+                print("                               ")
 
     elif opcao == 3:
         if len(gastos) == 0:
@@ -53,6 +59,7 @@ while True:
                 total = total + gasto ["valor"]
 
             print ("Seu total de gastos é de : R$ ",total)
+            print ("                                     ")
 
     elif opcao == 4:
         print ("Saindo... Obrigada por utilizar nosso sistema")
